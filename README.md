@@ -398,6 +398,38 @@ Broadcast address = network_address OR (NOT subnet_mask)
 ```
 
 ---
+### 🐳 Inception
+
+**Set up a small infrastructure of services using Docker and Docker Compose.**
+
+Each service runs in its own container, built from scratch using either Alpine or Debian.
+No pre-built images from Docker Hub allowed (except the base OS).
+
+**Services to configure:**
+
+| Container | Description |
+|-----------|-------------|
+| `NGINX` | The only entry point — TLS 1.2/1.3 only, port 443 |
+| `WordPress` | PHP-FPM configured, connected to MariaDB |
+| `MariaDB` | Database for WordPress, no NGINX inside |
+
+**Bonus services:** Redis cache, FTP server, Adminer, a static website, any extra service of your choice.
+
+**Rules:**
+- All containers built via custom `Dockerfile` — no `docker pull` in the final setup
+- Data persists via Docker **volumes** (WordPress files + MariaDB database)
+- Services communicate through a Docker **network**
+- Containers restart automatically on crash
+- No `tail -f`, no `sleep infinity`, no `init` as entrypoint — use proper daemon processes
+- Secrets (passwords, credentials) stored in environment variables via a `.env` file
+```bash
+cd Inception
+make        # builds and starts all containers
+make down   # stops and removes containers
+make re     # rebuilds everything from scratch
+```
+
+**Key concepts:** Docker, Dockerfile, Docker Compose, volumes, networks, NGINX + TLS, PHP-FPM, MariaDB, environment variables.
 
 ### ⚙️ CPP-POOL
 
