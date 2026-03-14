@@ -48,6 +48,7 @@ This repository contains every project from the **42 Common Core** — the manda
 | 8 | `Philosophers` | C | Threads, mutexes, concurrency |
 | 9 | `NetPractice` | — | TCP/IP networking, subnetting |
 | 10 | `CPP-POOL` | C++ | OOP, C++98 modules |
+| 11 | `Inception` | Docker / Sysadmin | Containerized services with Docker Compose |
 
 ---
 
